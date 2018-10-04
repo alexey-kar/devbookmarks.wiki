@@ -23,9 +23,9 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 ### вариант 4
-> RewriteEngine On 
-> RewriteCond %{ENV:HTTPS} !on 
-> RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+> RewriteEngine On  
+> RewriteCond %{ENV:HTTPS} !on  
+> RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301] 
 
 ## Редирект на https только выбранной страницы
 
@@ -49,7 +49,7 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 В примере ниже редирект настраивается для страницы **test.php**.
 
-**вариант**
+### вариант
 > RewriteEngine On  
 > RewriteCond %{HTTPS} =off  
 > RewriteCond %{REQUEST_URI} !^/test.php  
